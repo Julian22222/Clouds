@@ -41,8 +41,10 @@ sudo apt install npm -y //install npm package
 npm install  //Install dependencies
 
 npm run build //create dist folder(TypeScript convert to JavaScript)
-//before "build" -> for F-End add in EC2 terminal-> export NEXT_PUBLIC_BACK_END_URL=..... or/and any other process.env values that you use in your app
+//before "build" -> for F-End add in EC2 terminal-> export BACK_END_URL=..... or/and any other process.env values that you use in your app
 //my B-End uses AWS Systems Manager/Parameter Store (store my secrets there)
+
+//if your EC2 have multiple environments (dev, staging, productions) it is GOOD PRACTICEto use Manager/Parameter Store and add condition logic in the code-> putting in ecosystem.config.js -> URL: process.env.URL, but in the code add -if ENV=production do process.env.URL_production, but secrets will come from Parameter store
 
 sudo npm install -g pm2 //install PM2 globally
 

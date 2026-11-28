@@ -45,13 +45,19 @@ import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 const client = new S3Client({ region: "eu-west-2" });
 await client.send(new PutObjectCommand({ Bucket: "my-bucket", Key: "file.pdf", Body: buffer }));
 
-////Example 2 -with @aws-sdk/client-ssm
+----------------------------------------------------------------------------------
+
+////Example 2 -with @aws-sdk/client-ssm, this allow to get one parameter from Parameter Store
 import { SSMClient, GetParameterCommand } from "@aws-sdk/client-ssm";
 
+export async function getParameter() {
 const client = new SSMClient({ region: "eu-west-2" });
 const res = await client.send(
-  new GetParameterCommand({ Name: "/myapp/db-password", WithDecryption: true }),
+  new GetParameterCommand({ Name: "/myapp/db-password", WithDecryption: true }), //"Name":"...." - is a key to get its values from Parameter Store
 );
+
+  return res.Parameter?.Value;
+}
 ```
 
 - Each package exports a *Client class and a set of *Command classes.
